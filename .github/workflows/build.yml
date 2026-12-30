@@ -3,6 +3,8 @@ name: Build APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
@@ -23,13 +25,13 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Extract Android Project
-        run: unzip -q "myraa v2.0" -d src
+        run: unzip -q "myraa v2.0.zip" -d src
 
       - name: Build APK
         run: |
           PROJECT_DIR=$(dirname "$(find src -name settings.gradle.kts -o -name settings.gradle | head -1)")
           cd "$PROJECT_DIR"
-          gradle assembleSideloadDebug
+          gradle assembleSideloadDebug --stacktrace --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
